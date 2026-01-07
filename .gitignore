@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env / secrets
+.env
+.env.*
+
+# Docker leftovers
+# **/.dockerignore
+
+# Logs
+logs/
+*.log
+
+# Mongo volume data should NOT be in git
+mongo_data/
+
+scripts/

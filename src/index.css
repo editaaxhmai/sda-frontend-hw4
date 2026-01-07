@@ -1,0 +1,322 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #020617;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f172a 0, #020617 60%);
+  color: #f9fafb;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- header ---------- */
+
+.app-header {
+  height: 64px;
+  padding: 0 32px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  background: linear-gradient(
+    to right,
+    rgba(15, 23, 42, 0.96),
+    rgba(15, 23, 42, 0.7)
+  );
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-logo {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 18px;
+}
+
+.app-tag {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* ---------- layout ---------- */
+
+.app-main {
+  flex: 1;
+  padding: 24px 16px;              /* a bit less side padding = more space */
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  /* make the card as wide as possible but capped on huge screens */
+  width: min(1500px, 100%);        /* 🔴 NEW – allows card to be much wider */
+  background: rgba(15, 23, 42, 0.96);
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, 0.9);
+  padding: 24px 32px 32px;
+}
+
+
+.card-header,
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-header {
+  align-items: center;
+}
+
+/* ---------- text ---------- */
+
+.page-title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+
+.page-subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* ---------- table ---------- */
+
+.table-wrapper {
+  margin-top: 8px;
+  border-radius: 12px;
+  overflow: auto;
+  border: 1px solid rgba(51, 65, 85, 0.9);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table thead {
+  background: #020617;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+  text-align: left;
+}
+
+.table th {
+  font-weight: 600;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: rgba(15, 23, 42, 0.95);
+}
+
+.table tbody tr:nth-child(odd) {
+  background-color: rgba(15, 23, 42, 0.85);
+}
+
+.table tbody tr:hover {
+  background: rgba(37, 99, 235, 0.25);
+  cursor: pointer;
+}
+
+.col-action,
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.15s ease-out;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #22c55e, #16a34a);
+  color: #f9fafb;
+  box-shadow: 0 9px 22px rgba(34, 197, 94, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.6);
+}
+
+.btn-ghost {
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.btn-ghost:hover {
+  background: rgba(31, 41, 55, 0.96);
+}
+
+/* ---------- states ---------- */
+
+.error-text {
+  color: #f97373;
+  margin-top: 12px;
+}
+
+.skeleton {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(
+    90deg,
+    rgba(30, 41, 59, 0.9),
+    rgba(51, 65, 85, 0.9),
+    rgba(30, 41, 59, 0.9)
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position-x: 0%;
+  }
+  100% {
+    background-position-x: 200%;
+  }
+}
+
+/* ---------- OHLVC DETAIL LAYOUT (table + chart) ---------- */
+
+.ohlcv-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);  /* table wider */
+  gap: 24px;
+  align-items: flex-start;
+}
+
+
+
+
+.ohlcv-table-wrapper {
+  border-radius: 12px;
+  overflow: auto;
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  max-height: 540px;
+}
+
+/* reuse .table styles for the OHLCV table */
+
+.chart-card {
+  background: radial-gradient(circle at top, #020617 0, #020617 60%);
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 16px 18px 20px;
+}
+
+.chart-title {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+/* ---------- pagination for OHLCV table ---------- */
+
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 12px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.pager button {
+  border-radius: 999px;
+  border: 1px solid rgba(55, 65, 81, 0.9);
+  background: rgba(15, 23, 42, 0.95);
+  color: #e5e7eb;
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.pager button:hover:not(:disabled) {
+  background: rgba(37, 99, 235, 0.7);
+}
+
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1024px) {
+  .ohlcv-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    padding: 16px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 18px 16px 22px;   /* a bit tighter on phones */
+  }
+
+  .card-header,
+  .detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 10px;
+  }
+}
+
+
